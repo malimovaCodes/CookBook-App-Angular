@@ -1,0 +1,26 @@
+<div class="login-page">
+    <div class="login-page__hero">
+        <app-logo></app-logo>
+
+        <h1 class="login-page__header">Станьте мастером на своей кухне</h1>
+        <p class="login-page__description">Добавляйте рецепты, планируйте меню и открывайте новые вкусовые возможности - всё в одном месте</p>
+    </div>
+
+    <div class="login-page__card">
+        <form class="login-page__form" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+            <h2 class="login-page__title">Добро пожаловать</h2>
+
+            <label class="login-page__field">
+                <span class="login-page__field--title">Имя пользователя</span>
+                <input class="login-page__field--input" type="text" formControlName="username" placeholder="Введите имя пользователя" />
+            </label>
+
+            <label class="login-page__field">
+                <span class="login-page__field--title">Пароль</span>
+                <input class="login-page__field--input" type="password" formControlName="password" placeholder="Введите пароль" />
+            </label>
+
+            <button type="submit" class="btn" [disabled]="loginForm.invalid">Войти</button>
+        </form>
+    </div>
+</div>

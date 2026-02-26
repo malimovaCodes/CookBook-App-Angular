@@ -1,0 +1,81 @@
+<header class="header">
+    <div class="header__left">
+        <button
+            class="header__hamburger"
+            (click)="mobileNavOpen = !mobileNavOpen"
+            aria-label="Открыть меню"
+        ><i
+            class="fa-solid fa-bars"
+        ></i></button>
+        <app-search-bar></app-search-bar>
+    </div>
+
+    <app-primary-button
+        label="Новый рецепт"
+        icon="fa-solid fa-circle-plus"
+        (clickEvent)="navigateToNewRecipe()"
+    >
+    </app-primary-button>
+
+    <button
+        class="header__new-mobile"
+        (click)="navigateToNewRecipe()"
+        aria-label="Новый рецепт"
+    >
+        <i class="fa-solid fa-circle-plus"></i>
+    </button>
+
+    <nav
+        class="header__mobile-nav"
+        [class.open]="mobileNavOpen"
+    >
+        <a
+            routerLink="/"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            class="header__mobile-link"
+        >
+            <i class="fa-solid fa-house"></i>
+            <span>Главная</span>
+        </a>
+        <a
+            routerLink="/all-recipes"
+            routerLinkActive="active"
+            class="header__mobile-link"
+        >
+            <i class="fas fa-compass"></i>
+            <span>Каталог</span>
+        </a>
+        <a
+            routerLink="/recipes"
+            routerLinkActive="active"
+            class="header__mobile-link"
+        >
+            <i class="fas fa-book"></i>
+            <span>Мои рецепты</span>
+        </a>
+        <a
+            routerLink="/recipes/new"
+            routerLinkActive="active"
+            class="header__mobile-link"
+        >
+            <i class="fas fa-plus-circle"></i>
+            <span>Новый рецепт</span>
+        </a>
+
+        <div class="header__mobile-bottom">
+            <app-theme-toggle></app-theme-toggle>
+            <div class="header__mobile-user">
+                <span class="header__username">{{ (currentUser$ | async)?.username || 'Гость' }}</span>
+
+                @if ((currentUser$ | async)) {
+                    <button
+                        class="header__logout"
+                        (click)="onLogout()"
+                    >Выйти
+                    </button>
+                }
+            </div>
+        </div>
+    </nav>
+</header>

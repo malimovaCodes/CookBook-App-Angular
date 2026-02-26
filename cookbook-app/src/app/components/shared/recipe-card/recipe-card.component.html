@@ -1,0 +1,9 @@
+<div class="recipe-card" [ngClass]="variant">
+  <img [src]="recipe.imageUrl" [alt]="recipe.title" class="recipe-card__image" />
+  <div class="recipe-card__content">
+    <span class="recipe-card__category">{{ recipe.category }}</span>
+    <h3 class="recipe-card__title">{{ recipe.title }}</h3>
+    <p class="recipe-card__description"><i class="fas fa-clock"></i> {{ recipe.prepTime }} мин • <i
+        class="fas fa-users"></i> {{ recipe.servings }} порц.</p>
+  </div>
+</div>

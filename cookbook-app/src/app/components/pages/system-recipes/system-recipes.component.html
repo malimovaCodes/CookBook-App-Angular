@@ -1,0 +1,29 @@
+<div class="system-recipes">
+    <h1 class="system-recipes__title">Каталог</h1>
+    <p class="system-recipes__subtitle">Исследуйте новые рецепты</p>
+</div>
+
+<div class="filters">
+  <select [formControl]="categoryFilter" class="filters__select">
+    <option value="" class="filters__option">Все категории</option>
+    <option value="завтрак" class="filters__option">Завтрак</option>
+    <option value="обед" class="filters__option">Обед</option>
+    <option value="ужин" class="filters__option">Ужин</option>
+    <option value="десерт" class="filters__option">Десерт</option>
+  </select>
+</div>
+
+<div class="recipes-grid">
+  @for (recipe of filteredRecipes$ | async; track recipe.id) {
+  <app-recipe-card 
+    [recipe]="recipe"
+    class="recipe-card"
+    (click)="goToRecipe(recipe)" 
+    (keyup.enter)="goToRecipe(recipe)"
+    (keyup.space)="goToRecipe(recipe)"
+    tabindex="0"
+    role="button"
+  >
+  </app-recipe-card>
+} 
+</div>

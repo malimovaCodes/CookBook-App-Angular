@@ -1,0 +1,116 @@
+.login-page {
+    display: flex;
+    width: 100%;
+    max-width: 1100px;
+    height: 520px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+
+    &__hero {
+        flex: 1 1 60%;
+        padding: 48px 64px;
+        background: var(--color-login-bg);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    &__header {
+        font-size: 48px;
+        margin: 0 0 12px 0;
+        line-height: 1.02;
+        font-family: var(--font-family-accent);
+        color: var(--color-text-primary);
+    }
+
+    &__description {
+        color: var(--color-text-secondary);
+        max-width: 380px;
+        font-family: var(--font-family-base);
+    }
+
+    &__card {
+        width: 420px;
+        padding: 28px 32px;
+        background-color: var(--color-bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+    }
+
+    &__form {
+        width: 100%;
+    }
+
+    &__title {
+        margin: 0 0 20px 0;
+        font-size: 22px;
+        font-family: var(--font-family-accent);
+        color: var(--color-text-primary);
+    }
+
+    &__field {
+        display: block;
+        margin-bottom: 12px;
+        font-family: var(--font-family-base);
+        color: var(--color-text-primary)
+
+        &--title {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 6px;
+            color: var(--color-text-secondary);
+        }
+
+        &--input {
+            background-color: var(--color-hover);
+            color: var(--color-text-primary);
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+        }
+    }
+}
+
+.btn {
+    margin-top: 12px;
+    width: 100%;
+    padding: 10px;
+    background: var(--color-accent);
+    color: var(--color-button-text);
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: var(--font-family-base);
+
+    &:hover {
+        background: var(--color-accent-bright);
+    }
+}
+
+@media (max-width: 800px) {
+    .login-page {
+        flex-direction: column;
+        height: auto;
+        max-width: 720px
+    }
+
+    .hero {
+        padding: 28px;
+        text-align: center
+    }
+
+    .card {
+        width: 100%;
+        padding: 24px
+    }
+
+    .hero-title {
+        font-size: 32px
+    }
+}

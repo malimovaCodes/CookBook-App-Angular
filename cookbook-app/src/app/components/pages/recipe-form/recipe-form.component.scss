@@ -1,0 +1,285 @@
+.recipe-form-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 32px;
+
+  &__title {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    font-family: var(--font-family-accent);
+  }
+
+  &__subtitle {
+    color: var(--color-text-secondary);
+    font-family: var(--font-family-base);
+    font-size: 16px;
+  }
+}
+
+.section {
+  margin-bottom: 32px;
+  background: var(--color-surface);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+
+  &__title {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0 0 8px 0;
+    color: var(--color-text-primary);
+    font-family: var(--font-family-accent);
+  }
+
+  &__subtitle {
+    font-size: 14px;
+    color: var(--color-text-secondary);
+    font-family: var(--font-family-base);
+    margin: 0 0 16px 0;
+  }
+}
+
+
+.form-row {
+  display: flex;
+  gap: 16px;
+}
+
+.form-field {
+  flex: 1;
+  min-width: 0;
+
+  &__label {
+    padding: 10px 0;
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    font-family: var(--font-family-base);
+  }
+
+  &__error {
+    color: var(--color-error);
+    font-size: 14px;
+    margin-top: 4px;
+  }
+}
+
+
+.input-field,
+.textarea-field {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font-size: 16px;
+  transition: border-color 0.2s;
+  font-family: var(--font-family-base);
+  background-color: var(--color-bg-input);
+  color: var(--color-text-primary)
+}
+
+.input-field:focus,
+.textarea-field:focus {
+  outline: none;
+  border-color: var(--color-border);
+}
+
+.upload-area {
+  border: 2px dashed var(--color-border);
+  border-radius: 12px;
+  padding: 32px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.upload-area:hover,
+.upload-area.drag-over {
+  border-color: var(--color-border);
+  background-color: var(--color-hover);
+}
+
+.upload-icon {
+  font-size: 32px;
+  color: #6b7280;
+  margin-bottom: 12px;
+}
+
+.uploaded-filename {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #1f2937;
+  font-weight: 500;
+}
+
+.hint {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-base);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.add-btn {
+  background: none;
+  border: none;
+  color: #6b7280;
+  font-size: 18px;
+  cursor: pointer;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+
+.add-btn:hover {
+  background-color: var(--color-hover);
+  color: var(--color-accent);
+}
+
+.ingredient-item,
+.step-item {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+  align-items: center;
+}
+
+.step-item,
+.ingredient-item {
+  position: relative;
+}
+
+
+.remove-btn {
+  background: none;
+  border: none;
+  color: var(--color-text-secondary);
+  font-size: 18px;
+  cursor: pointer;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+}
+
+.remove-btn:hover {
+  color: var(--color-delete);
+}
+
+.actions {
+  display: flex;
+  gap: 16px;
+  justify-content: flex-end;
+  margin-top: 40px;
+}
+
+.btn-cancel {
+  padding: 12px 24px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font-family-base)
+}
+
+.btn-publish {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  background: var(--color-accent);
+  color: var(--color-button-text);
+  font-family: var(--font-family-base);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-publish:hover {
+  background: var(--color-accent-bright);
+}
+
+@media (max-width: 600px) {
+  .form-row {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 690px) {
+  .recipe-form-container {
+    max-width: 360px;
+    padding: 12px;
+  }
+
+  .header__title {
+    font-size: 22px;
+  }
+
+  .header__subtitle {
+    font-size: 13px;
+  }
+
+  .section {
+    padding: 12px;
+    border-radius: 10px;
+  }
+
+  .section__title {
+    font-size: 18px;
+  }
+
+  .section__subtitle {
+    font-size: 13px;
+  }
+
+  .input-field,
+  .textarea-field {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  .upload-area {
+    padding: 18px 10px;
+  }
+
+  .upload-icon {
+    font-size: 24px;
+  }
+
+  .actions {
+    justify-content: center;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .btn-cancel,
+  .btn-publish {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+
+  .ingredient-item,
+  .step-item {
+    gap: 8px;
+  }
+}

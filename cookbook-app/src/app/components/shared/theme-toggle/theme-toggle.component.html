@@ -1,0 +1,7 @@
+<button 
+  class="theme-toggle" 
+  (click)="toggleTheme()"
+  [attr.aria-label]="isDark ? 'Switch to light mode' : 'Switch to dark mode'">
+  <i [class]="isDark ? 'fas fa-sun' : 'fas fa-moon'"
+></i>
+</button>

@@ -1,0 +1,106 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 240px;
+  height: 100vh;
+  background-color: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+  padding: 24px 16px;
+  box-sizing: border-box;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 100;
+
+  font-family: var(--font-family-base);
+
+  &__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--color-text-secondary);
+    font-weight: 500;
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      background-color: var(--color-hover);
+      color: var(--color-text-primary);
+    }
+
+    &.active {
+      background-color: var(--color-muted);
+      color: var(--color-text-primary);
+    }
+
+    i {
+      width: 20px;
+      text-align: center;
+      font-size: 16px;
+    }
+  }
+
+  &__bottom-section {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  &__user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+  }
+
+  &__avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--color-text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: var(--color-muted);
+  }
+
+  &__username {
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--color-text-primary);
+  }
+
+  &__logout-button {
+    margin-top: 12px;
+    width: 100%;
+    padding: 10px;
+    background: var(--color-accent);
+    color: var(--color-button-text);
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: var(--font-family-base);
+
+    &:hover {
+        background: var(--color-accent-bright);
+    }
+  }
+}
+
+@media (max-width: 860px) {
+  .sidebar {
+    display: none;
+  }
+}
+

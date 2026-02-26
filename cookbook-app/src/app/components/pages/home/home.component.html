@@ -1,0 +1,14 @@
+@if ((isSearching$ | async)) {
+  <div class="search-results">
+    <h2>Результаты поиска</h2>
+    <div class="recipes-grid">
+      @for (recipe of filteredRecipes$ | async; track recipe.id) {
+        <app-recipe-card [recipe]="recipe" />
+      }
+    </div>
+  </div>
+
+} @else {
+  <app-featured-recipe></app-featured-recipe>
+  <app-latest-recipes [recipes]="(latestRecipes$ | async) ?? []" />
+}

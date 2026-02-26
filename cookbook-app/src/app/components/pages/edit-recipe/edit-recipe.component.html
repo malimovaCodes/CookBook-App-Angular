@@ -1,0 +1,8 @@
+@if (recipe) {
+  <app-recipe-form [initialRecipe]="recipe" (saved)="onSaved($event)" />
+} @else {
+  <ng-template #loading>
+    <div class="loading">Загрузка рецепта для редактирования...</div>
+  </ng-template>
+}
+

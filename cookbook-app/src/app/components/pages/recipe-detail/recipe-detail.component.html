@@ -1,0 +1,107 @@
+@if (recipe) {
+  <div class="recipe">
+    <div class="recipe__link">
+      <a 
+        href="#" 
+        (click)="goBack(); $event.preventDefault()"
+        (keyup.enter)="goBack()"
+        (keyup.space)="$event.preventDefault(); goBack()"
+        class="back-link"
+        role="button"
+        tabindex="0"
+        aria-label="Вернуться назад"
+      >
+        ← Назад
+      </a>
+
+      <h1 class="recipe__title">{{ recipe.title }}</h1>
+      <p class="recipe__description">
+        {{ recipe.description || 'Описание недоступно' }}
+      </p>
+
+      <div class="recipe__meta">
+        <div class="recipe__meta--item">
+          <span class="icon"><i class="fas fa-clock"></i></span>
+          <span>{{ recipe.prepTime }} мин</span>
+          <span>Время</span>
+        </div>
+        <div class="recipe__meta--item">
+          <span class="icon"><i class="fas fa-users"></i></span>
+          <span>{{ recipe.servings }} порц.</span>
+          <span>Порции</span>
+        </div>
+        <div class="recipe__meta--item">
+          <span class="icon"><i class="fa-solid fa-fire"></i></span>
+          <span>{{ recipe.difficulty }}</span>
+          <span>Сложность</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="recipe__image">
+      <img [src]="recipe.imageUrl" [alt]="recipe.title" />
+    </div>
+
+    <div class="recipe-content">
+      <section class="section">
+        <div class="section__title">
+          <h2>Ингредиенты</h2>
+          <span class="section-count">{{ recipe.ingredients.length }}</span>
+        </div>
+
+        <ul class="ingredients-list">
+          @for (ingredient of recipe.ingredients; track ingredient.text) {
+            <li class="ingredients-list__item">
+              <span>•</span>
+              <span>{{ ingredient.text }}</span>
+            </li>
+          }
+        </ul>
+      </section>
+
+      <section class="section">
+        <div class="section__title">
+          <h2>Этапы приготовления</h2>
+          <span class="section-count">{{ recipe.steps.length }}</span>
+        </div>
+
+        <ol class="instructions-list">
+          @for (step of recipe.steps; track step.text; let i = $index) {
+            <li class="instructions-list__item">
+              <div class="step-number">{{ i + 1 }}</div>
+              <div class="step-text">{{ step.text }}</div>
+            </li>
+          }
+        </ol>
+      </section>
+
+      @if (!isSystemRecipe) {
+        <div class="recipe-actions">
+          <button 
+            type="button" 
+            (click)="editRecipe()"
+            (keyup.enter)="editRecipe()"
+            class="btn-edit"
+            aria-label="Изменить рецепт"
+          >
+            <i class="fas fa-edit"></i> Изменить
+          </button>
+          <button 
+            type="button" 
+            (click)="deleteRecipe()"
+            (keyup.enter)="deleteRecipe()"
+            class="btn-delete"
+            aria-label="Удалить рецепт"
+          >
+            <i class="fas fa-trash"></i> Удалить 
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+} @else {
+  <div class="loading">
+    <div class="spinner"></div>
+    <p>Загружаются детали рецепта...</p>
+  </div>
+}

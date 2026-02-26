@@ -1,0 +1,41 @@
+<aside class="sidebar">
+  <nav class="sidebar__nav">
+    <app-logo></app-logo>
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="sidebar__link">
+      <i class="fa-solid fa-house"></i>
+      <span>Главная</span>
+    </a>
+    <a routerLink="/all-recipes" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="sidebar__link">
+      <i class="fas fa-compass"></i>
+      <span>Каталог</span>
+    </a>
+    <a routerLink="/recipes" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="sidebar__link">
+      <i class="fas fa-book"></i>
+      <span>Мои рецепты</span>
+    </a>
+    <a routerLink="/recipes/new" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="sidebar__link">
+      <i class="fas fa-plus-circle"></i>
+      <span>Новый рецепт</span>
+    </a>
+  </nav>
+
+  <div class="sidebar__bottom-section">
+  <app-theme-toggle></app-theme-toggle>
+
+  <div class="sidebar__user-profile">
+    <div class="sidebar__avatar"><i class="fas fa-users"></i></div>
+    <span class="sidebar__username">
+      {{ (currentUser$ | async)?.username || 'Гость' }}
+    </span>
+  </div>
+
+ @if ((currentUser$ | async)) {
+  <button 
+    class="sidebar__logout-button" 
+    (click)="onLogout()"
+  >
+    Выйти
+  </button>
+}
+</div>
+</aside>

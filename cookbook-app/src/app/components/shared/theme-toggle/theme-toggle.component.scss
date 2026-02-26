@@ -1,0 +1,21 @@
+.theme-toggle {
+  background-color: var(--color-text-secondary);
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  color: var(--color-muted);
+  padding: 8px;
+  border-radius: 50%;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+
+  &:hover {
+    background-color: var(--color-hover);
+    color: var(--color-text-primary);
+  }
+}
+

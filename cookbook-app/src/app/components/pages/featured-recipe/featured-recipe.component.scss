@@ -1,0 +1,114 @@
+.featured-recipe {
+  display: flex;
+  background: var(--color-surface);
+  border-radius: 16px;
+  overflow: hidden;
+  max-width: 800px;
+  margin: 0 auto;
+  cursor: pointer;
+  border: var(--border-light-dark) solid 3px;
+  font-family: var(--font-family-base);
+
+  &__image-wrapper {
+    flex: 0 0 300px;
+    position: relative;
+    display: flex;
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  &__info {
+    flex: 1;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    ;
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  &__category-tag {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--color-accent-bright);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+
+  &__title {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0;
+    color: var(--color-text-primary);
+    font-family: var(--font-family-accent)
+  }
+
+  &__description {
+    font-size: 16px;
+    color: var(--color-text-secondary);
+    margin: 8px 0 16px;
+    line-height: 1.5;
+  }
+
+  .meta {
+    display: flex;
+    gap: 24px;
+    font-size: 14px;
+    color: var(--color-text-secondary);
+
+    &__item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    & {
+      flex-direction: column;
+      max-width: 100%;
+    }
+
+    &__image-wrapper {
+      flex: 0 0 auto;
+      width: 100%;
+      height: 220px;
+    }
+
+    &__image { height: 100%; }
+  }
+}
+
+@media (max-width: 690px) {
+  .featured-recipe {
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  .featured-recipe__image-wrapper {
+    height: 160px;
+  }
+
+  .featured-recipe__info { padding: 12px; }
+
+  .featured-recipe__title { font-size: 20px; }
+  .featured-recipe__description { font-size: 14px; }
+}
+
+.featured-recipe-section {
+  &__title {
+    font-family: var(--font-family-accent)
+  }
+}

@@ -1,0 +1,173 @@
+<div class="recipe-form-container">
+    <div class="header">
+        @if (!initialRecipe) {
+        <h1 class="header__title">Создайте Новый Рецепт</h1>
+        <p class="header__subtitle">Поделитесь вашими кулинарными секретами</p>
+        }
+        @if (initialRecipe) {
+        <h1 class="header__title">Редактировать рецепт</h1>
+        }
+    </div>
+
+    <form [formGroup]="recipeForm" (ngSubmit)="onSubmit()">
+        <section class="section">
+            <h2 class="section__title">Основная Информация</h2>
+            <p class="section__subtitle">Расскажите о своём блюде</p>
+
+            <div class="form-row">
+                <div class="form-field">
+                    <label for="title" class="form-field__label">Название</label>
+                    <input id="title" type="text" formControlName="title" placeholder="например, Яблочный Пирог"
+                        class="input-field" maxlength="60" />
+                    @if (recipeForm.get('title')?.invalid && recipeForm.get('title')?.touched) {
+                    <div class="form-field__error">
+                        Название обязательно (мин 3 символа).
+                    </div>
+                    }
+                </div>
+            </div>
+
+            <div class="form-field">
+                <label for="description" class="form-field__label">Описание</label>
+                <textarea id="description" formControlName="description" placeholder="Расскажите о своём блюде" rows="3"
+                    class="textarea-field" maxlength="150"></textarea>
+                @if (recipeForm.get('description')?.invalid && recipeForm.get('description')?.touched) {
+                <div class="form-field__error">
+                    Описание обязательно (мин 10 символов)
+                </div>
+                }
+            </div>
+
+            <div class="form-row">
+                <div class="form-field">
+                    <label for="prepTime" class="form-field__label">Время приготовления (мин)</label>
+                    <input id="prepTime" type="number" formControlName="prepTime" min="1" max="2160" class="input-field"
+                        (input)="enforceNumericLimits('prepTime', 1, 2160)" />
+                </div>
+                <div class="form-field">
+                    <label for="servings" class="form-field__label">Кол-во порций</label>
+                    <input id="servings" type="number" formControlName="servings" min="1" max="30" class="input-field"
+                        (input)="enforceNumericLimits('servings', 1, 30)" />
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-field">
+                    <label for="category" class="form-field__label">Категория:</label>
+                    <select id="category" name="category" formControlName="category">
+                        <option value="завтрак">Завтрак</option>
+                        <option value="обед">Обед</option>
+                        <option value="ужин">Ужин</option>
+                        <option value="десерт">Десерт</option>
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label for="difficulty" class="form-field__label">Сложность:</label>
+                    <select id="difficulty" name="difficulty" formControlName="difficulty">
+                        <option value="легко">Легко</option>
+                        <option value="средне">Средне</option>
+                        <option value="сложно">Сложно</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-field">
+                <label for="coverImage" class="form-field__label">Обложка</label>
+                <div 
+                class="upload-area" 
+                role="button" 
+                tabindex="0" 
+                (click)="fileInput.click()"
+                (keyup.enter)="fileInput.click()" 
+                (keyup.space)="$event.preventDefault(); fileInput.click()"
+                [attr.aria-label]="recipeForm.get('coverImage')?.value ? 'Изменить обложку' : 'Загрузить обложку'"
+                >
+                    <input #fileInput id="coverImage" type="file" accept="image/png, image/jpeg"
+                        (change)="onImageUpload($event)" style="display: none" />
+                    <div class="upload-icon">
+                        <i class="fas fa-upload"></i>
+                    </div>
+                    <p><strong>Загрузите обложку</strong></p>
+                    <p class="hint">PNG, JPG. Максимум - 10MB</p>
+
+                    @if (recipeForm.get('coverImage')?.value) {
+                    <p class="uploaded-filename">
+                        {{ recipeForm.get('coverImage')?.value.name }}
+                    </p>
+                    }
+                    @if (!recipeForm.get('coverImage')?.value && existingImageUrl) {
+                    <div class="current-image">
+                        <p>Текущая обложка:</p>
+                        <img [src]="existingImageUrl" alt="Текущая обложка рецепта"
+                            style="width:100%;max-width:200px;border-radius:6px;" />
+                    </div>
+                    }
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section__title">Ингредиенты</h2>
+                <button type="button" (click)="addIngredient()" (keyup.enter)="addIngredient()" class="add-btn"
+                    aria-label="Добавить ингредиент">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+            <div formArrayName="ingredients" class="ingredients-list">
+                @for (ingredientGroup of ingredients.controls; track $index) {
+                <div [formGroupName]="$index" class="ingredient-item">
+                    <input formControlName="text" placeholder="Ингредиент" class="input-field" />
+                    <button type="button" (click)="removeIngredient($index)" (keyup.enter)="removeIngredient($index)"
+                        class="remove-btn" [attr.aria-label]="'Удалить ингредиент ' + ($index + 1)">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                }
+            </div>
+            @if (recipeForm.get('ingredients')?.hasError('nonEmptyArray') && recipeForm.get('ingredients')?.touched) {
+            <div class="error">Добавьте хотя бы один ингредиент</div>
+            }
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section__title">Этапы приготовления</h2>
+                <button type="button" (click)="addStep()" (keyup.enter)="addStep()" class="add-btn"
+                    aria-label="Добавить шаг приготовления">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+            <div formArrayName="steps" class="steps-list">
+                @for (stepGroup of steps.controls; track $index) {
+                <div [formGroupName]="$index" class="step-item">
+                    <input formControlName="text" placeholder="Этап приготовления" class="input-field" />
+                    <button type="button" (click)="removeStep($index)" (keyup.enter)="removeStep($index)"
+                        class="remove-btn" [attr.aria-label]="'Удалить шаг ' + ($index + 1)">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                }
+            </div>
+            @if (recipeForm.get('steps')?.hasError('nonEmptyArray') && recipeForm.get('steps')?.touched) {
+            <div class="error">Добавьте хотя бы один шаг</div>
+            }
+        </section>
+
+        <div class="actions">
+            <button type="button" (click)="onCancel()" (keyup.enter)="onCancel()" class="btn-cancel"
+                aria-label="Отменить и вернуться">
+                Отмена
+            </button>
+            <button type="submit" class="btn-publish">
+                Сохранить
+            </button>
+        </div>
+    </form>
+</div>
+
+@if (showFormErrors) {
+<div class="form-error-banner" role="alert">
+    Пожалуйста, исправьте ошибки в форме.
+</div>
+}

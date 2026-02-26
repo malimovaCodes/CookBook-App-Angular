@@ -1,0 +1,43 @@
+<div class="featured-recipe-section">
+  <h2 class="featured-recipe-section__title">Рекомендуем попробовать</h2>
+</div>
+
+@if (recipe) {
+  <article  
+    class="featured-recipe" 
+    (click)="goToRecipe()" 
+    (keyup.enter)="goToRecipe()"
+    (keyup.space)="goToRecipe()"
+    tabindex="0"
+    role="button">
+    <div class="featured-recipe__image-wrapper">
+      <img 
+        [src]="recipe.imageUrl || '/assets/images/default.jpg'" 
+        [alt]="recipe.title" 
+        class="featured-recipe__image" 
+      />
+    </div>
+
+    <div class="featured-recipe__info">
+      <div class="featured-recipe__header">
+        <span class="featured-recipe__category-tag">{{ recipe.category }}</span>
+      </div>
+
+      <h1 class="featured-recipe__title">{{ recipe.title }}</h1>
+      <p class="featured-recipe__description">{{ recipe.description }}</p>
+
+      <div class="meta">
+        <div class="meta__item">
+          <i class="fas fa-clock"></i>
+          <span>{{ recipe.prepTime }} мин.</span>
+        </div>
+        <div class="meta__item">
+          <i class="fas fa-users"></i>
+          <span>{{ recipe.servings }} порц.</span>
+        </div>
+      </div>
+    </div>
+  </article>
+} @else {
+  <div class="featured-recipe__loading">Загрузка рекомендованного рецепта...</div>
+}

@@ -1,0 +1,20 @@
+:root {
+    --color-logo-text: #1C1B17;
+    --color-logo-background: #FFD633;
+
+    --color-accent:#FFD633;
+    --color-accent-bright: #ffb433;
+
+    --color-button-text: #1C1B17;
+    --color-button-shadow: #f59e0b33;
+
+    --font-family-accent: 'Playfair Display', serif;
+    --font-family-base: 'Manrope', sans-serif;
+
+    --color-error: #d81c1c;
+    --color-delete: #c74848;
+    --color-edit: #619e63;
+
+    --color-swal-confirm: #db504c;
+    --color-swal-cancel: #78919b;
+}

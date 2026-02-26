@@ -1,0 +1,82 @@
+@forward './styles/themes.scss';
+@forward './styles/variables.css';
+
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #f9f9f9;
+}
+
+main {
+  padding: 20px;
+  background-color: var(--color-bg);
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+@font-face {
+    font-family: 'Playfair Display';
+    src: url('./assets/fonts/PlayfairDisplay.ttf') format('opentype');
+}
+
+@font-face {
+    font-family: 'Manrope';
+    src: url('./assets/fonts/Manrope.ttf') format('opentype');
+}
+
+.filters {
+    display: inline-block;
+    position: relative;
+    width: 260px;
+
+    &__select {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+
+        width: 100%;
+        padding: 10px 40px 10px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--color-border, #e5e7eb);
+        background-color: var(--color-surface, #fff);
+        color: var(--color-text-primary, #111827);
+        font-size: 14px;
+        line-height: 1.2;
+        cursor: pointer;
+        transition: border-color .15s ease, box-shadow .15s ease;
+
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 20 20'><polyline points='4,7 10,13 16,7' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+
+        &:focus {
+            outline: none;
+            border-color: var(--color-accent, var(--color-accent-bright));
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.08);
+        }
+
+        &:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    }
+
+    &__option {
+        background: var(--color-surface, var(--color-bg));
+        color: var(--color-text-primary, var(--color-text-secondary));
+    }
+}
+
+@media (max-width: 480px) {
+    .filters {
+        width: 100%;
+    }
+}

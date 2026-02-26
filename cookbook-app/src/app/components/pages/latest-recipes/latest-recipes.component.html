@@ -1,0 +1,16 @@
+<section class="latest-recipes-section">
+    <div class="latest-recipes-section__header">
+        <h2 class="latest-recipes-section__title">Ваши последние рецепты</h2>
+        <a routerLink="/recipes" class="latest-recipes-section__view-all-link">Посмотреть все</a>
+    </div>
+
+    <div class="latest-recipes-section__grid">
+        @for (recipe of recipes; track recipe.id) {
+            <app-recipe-card [recipe]="recipe" variant="latest"></app-recipe-card>
+        } @empty {
+            <div class="latest-recipes-section__empty">
+                <p>Вы пока не создали рецептов</p>
+            </div>
+        }
+    </div>
+</section>

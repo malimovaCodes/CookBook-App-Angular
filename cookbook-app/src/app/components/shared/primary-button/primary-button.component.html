@@ -1,0 +1,11 @@
+<button
+  class="primary-btn"
+  (click)="onClick()"
+  [disabled]="disabled"
+  [attr.aria-label]="ariaLabel || label"
+>
+  @if (icon) {
+    <i [class]="icon"></i>
+  }
+  <span>{{ label }}</span>
+</button>

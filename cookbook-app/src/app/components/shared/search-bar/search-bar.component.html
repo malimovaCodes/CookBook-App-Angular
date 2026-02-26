@@ -1,0 +1,12 @@
+<div class="search">
+      <i class="search__icon">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </i>
+      <input
+        type="text"
+        class="search__input"
+        placeholder="Поиск рецептов..."
+        [value]="searchTerm"
+        (input)="onSearchInput($event)"
+      />
+</div>

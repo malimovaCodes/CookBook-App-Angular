@@ -1,0 +1,15 @@
+<div 
+  class="logo" 
+  (click)="goToHome()" 
+  (keyup.enter)="goToHome()"
+  (keyup.space)="$event.preventDefault(); goToHome()"
+  [class.active]="isActive"
+  tabindex="0"
+  role="button"
+  aria-label="Go to home page"
+>
+  <div class="logo__icon">
+    <i class="fa-solid fa-mortar-pestle"></i>
+  </div>
+  <span class="logo__text">Cookbook</span>
+</div>
